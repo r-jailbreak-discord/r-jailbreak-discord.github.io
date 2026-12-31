@@ -8,6 +8,7 @@ Open a file in `content/`, press the pencil, edit, and commit. The site updates 
 
 - `exploits.json`: exploits that change the update advice (versions and device identifiers)
 - `warnings.json`: tools to warn people away from (names only, no links)
+- `releases.json`: the Recently released picks on the Latest page, newest first: `{"name": "", "about": "", "url": "https://..."}`
 - `news.json`: date, status, title, detail and a source link
 
 This repository is public. Do not put member data, tokens or moderator-only notes in it.

@@ -242,7 +242,7 @@ $("tweak-name").oninput = tweakAnswer;
 
 document.querySelectorAll(".search[data-list]").forEach(box => box.oninput = () => {
   const words = box.value.toLowerCase();
-  [...$(box.dataset.list).children].forEach(c => c.hidden = !c.textContent.toLowerCase().includes(words));
+  $(box.dataset.list).querySelectorAll("li, details").forEach(c => c.hidden = !c.textContent.toLowerCase().includes(words));
 });
 
 function route() {
@@ -254,11 +254,22 @@ function route() {
 addEventListener("hashchange", route);
 route();
 
-const failed = target => () => $(target).replaceChildren(card("Couldn't load this", ["Reload the page to try again."]));
+const failed = target => () => $(target).replaceChildren(el($(target).tagName === "UL" ? "li" : "p", "Couldn't load this. Reload to try again."));
 checker().catch(failed("result"));
 content("news", "news-list", "No news yet.", n => card(n.title, [el("p", n.status + ", " + n.date, "note"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
-fetch("latest.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject()).then(items =>
-  $("latest-list").replaceChildren(...items.map(t => {
-    const when = new Date(t.date).toLocaleDateString(undefined, {month: "short", day: "numeric"});
-    return fold((t.new ? "New: " : "") + t.name, [t.about, el("p", "Version " + t.version + ", " + t.section + " on " + t.repo + ", " + when, "note")]);
-  }))).catch(failed("latest-list"));
+// One line per tweak: the name links to its store page, then what it does.
+function releaseLine(t) {
+  const row = el("li");
+  row.append(t.url ? link(t.name, t.url) : el("strong", t.name), " - " + t.about);
+  return row;
+}
+const json = name => fetch(name, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject());
+Promise.all([json("content/releases.json"), json("latest.json")]).then(([picks, auto]) => {
+  const picked = new Set(picks.map(t => t.name.toLowerCase()));
+  $("picks").replaceChildren(...picks.map(releaseLine));
+  $("auto").replaceChildren(...auto.filter(t => !picked.has(t.name.toLowerCase())).slice(0, 30).map(releaseLine));
+  $("copy-tag").onclick = e => {
+    const text = "**Recently Released**\n" + picks.map(t => (t.url ? "[" + t.name + "](<" + t.url + ">)" : t.name) + " - " + t.about).join("\n");
+    navigator.clipboard.writeText(text).then(() => e.target.textContent = "Copied");
+  };
+}).catch(failed("picks"));

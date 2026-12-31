@@ -35,6 +35,10 @@ def catalog():
             tweak = found.setdefault(ident, {"name": f.get("Name", ident), "repo": repo, "kinds": {}})
             if tweak["repo"] != repo:
                 continue
+            page = re.match(r"https://(havoc\.app)/depiction/([\w.-]+)$|https://(chariz\.com)/buy/([\w.-]+)$", f.get("Depiction", ""))
+            if page:
+                tweak["url"] = f"https://{page[1]}/package/{page[2]}" if page[1] else page.group(0)
+                tweak["about"] = f.get("Description", "").strip()[:110]
             old = tweak["kinds"].get(kind)
             if old and order(old["v"]) >= order(f.get("Version", "")):
                 continue
@@ -51,20 +55,24 @@ def catalog():
         sys.exit("The repos look incomplete; keeping the old files.")
     return found
 
-def latest(known):
+def latest(known, found):
     path = pathlib.Path("latest.json")
     kept = {(r["name"], r["version"], r["repo"]): r for r in (json.loads(path.read_text()) if path.exists() else [])}
-    names = {r[0] for r in REPOS}
+    names = {"Havoc", "Chariz"}
     for item in ET.fromstring(get(FEED)).findall(".//item"):
         parts = [p.strip() for p in (item.findtext("title") or "").split("•")]
-        if len(parts) < 5 or parts[-1] not in names:
+        if len(parts) < 5 or parts[-1] not in names or parts[-2] != "Tweaks":
             continue
         name, version, repo = parts[0], parts[1], parts[-1]
         ident = re.search(r"/package/([^/]+)/", item.findtext("link") or "")
         row = {"name": name, "version": version, "repo": repo, "section": parts[-2],
                "about": (item.findtext("description") or "").strip()[:160],
                "date": email.utils.parsedate_to_datetime(item.findtext("pubDate")).isoformat()}
-        if known and ident and ident.group(1) not in known:
+        page = found.get(ident.group(1), {}).get("url") if ident else None
+        if not page:
+            continue
+        row["url"] = page
+        if known and ident.group(1) not in known:
             row["new"] = True
         kept.setdefault((name, version, repo), row)
     newest = {}
@@ -77,8 +85,8 @@ def main():
     path = pathlib.Path("tweaks.json")
     known = {t["id"] for t in json.loads(path.read_text())} if path.exists() else set()
     found = catalog()
-    latest(known)
-    rows = [dict(id=i, **t) for i, t in found.items()]
+    latest(known, found)
+    rows = [dict(id=i, **{k: v for k, v in t.items() if k != "about"}) for i, t in found.items()]
     path.write_text(json.dumps(sorted(rows, key=lambda t: t["name"].lower()), separators=(",", ":"), ensure_ascii=False))
     print(len(rows), "tweaks")
 

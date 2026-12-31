@@ -45,10 +45,14 @@
     <div id="warning"></div>
   </section>
   <section id="latest" class="page">
-    <h1>Latest tweaks</h1>
-    <input type="search" class="search" data-list="latest-list" placeholder="Search" aria-label="Search latest tweaks">
-    <div id="latest-list" class="group"></div>
-    <p class="hint">New and updated on Havoc, Chariz, BigBoss and SparkDev.</p>
+    <h1>Latest</h1>
+    <input type="search" class="search" data-list="latest-all" placeholder="Search" aria-label="Search latest tweaks">
+    <div id="latest-all">
+      <div><h2 class="ask">Recently released</h2><ul id="picks" class="group lines"></ul></div>
+      <div><h2 class="ask">New and updated</h2><ul id="auto" class="group lines"></ul></div>
+    </div>
+    <button type="button" id="copy-tag" class="plain">Copy as a Discord tag</button>
+    <p class="hint">Picks come from moderators. The rest updates itself from Havoc and Chariz.</p>
   </section>
 </main>
 <footer>

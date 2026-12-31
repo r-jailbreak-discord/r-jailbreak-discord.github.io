@@ -1,0 +1,91 @@
+[
+ {
+  "name": "Median",
+  "about": "True 2 & 3-pane CarPlay split-screen",
+  "url": "https://havoc.app/package/median"
+ },
+ {
+  "name": "Fake Location",
+  "about": "Fake your location only in the apps you choose"
+ },
+ {
+  "name": "Photon Neo",
+  "about": "Always-On Display, reimagined",
+  "url": "https://havoc.app/package/photonneo"
+ },
+ {
+  "name": "RaiseToAnswer",
+  "about": "Answer calls by raising the phone to your ear",
+  "url": "https://havoc.app/package/raisetoanswer"
+ },
+ {
+  "name": "ScreenBridge",
+  "about": "Mirror your iPhone screen to any PC browser over Wi-Fi",
+  "url": "https://havoc.app/package/screenbridge"
+ },
+ {
+  "name": "Sevenfold",
+  "about": "Keep your apps signed",
+  "url": "https://havoc.app/package/sevenfold"
+ },
+ {
+  "name": "Voilage",
+  "about": "Privacy curtain that blurs everything but what you're reading",
+  "url": "https://chariz.com/buy/voilage"
+ },
+ {
+  "name": "Lineup",
+  "about": "Lock Screen notifications sorted into a row of apps",
+  "url": "https://chariz.com/buy/lineup"
+ },
+ {
+  "name": "PanoramicView",
+  "about": "A screen twice as tall",
+  "url": "https://havoc.app/package/panoramic"
+ },
+ {
+  "name": "Awidel",
+  "about": "StandBy mode",
+  "url": "https://havoc.app/package/awidel"
+ },
+ {
+  "name": "Solo",
+  "about": "iPhone Duo inspired UI",
+  "url": "https://havoc.app/package/solo"
+ },
+ {
+  "name": "Stackr",
+  "about": "Folders that work like apps. Hide apps in plain sight",
+  "url": "https://havoc.app/package/stackr"
+ },
+ {
+  "name": "RemoteCompanion",
+  "about": "Modern Activator replacement and automation hub",
+  "url": "https://havoc.app/package/remotecompanion"
+ },
+ {
+  "name": "WifiCrush",
+  "about": "Drop weak Wi-Fi for 5G, rejoin when it's strong",
+  "url": "https://havoc.app/package/wificrush"
+ },
+ {
+  "name": "Drift",
+  "about": "Scrollable dock that fits all your apps",
+  "url": "https://chariz.com/buy/drift"
+ },
+ {
+  "name": "Lasso",
+  "about": "Pin and OCR screenshots, record calls and system audio",
+  "url": "https://havoc.app/package/lasso"
+ },
+ {
+  "name": "Tethera",
+  "about": "Enables Personal Hotspot",
+  "url": "https://havoc.app/package/tethera"
+ },
+ {
+  "name": "Deck",
+  "about": "App switcher redesign with Control Center built in",
+  "url": "https://chariz.com/buy/deck"
+ }
+]

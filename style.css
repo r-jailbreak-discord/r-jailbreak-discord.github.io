@@ -45,4 +45,7 @@ details>button{margin:0 8px 14px 0}
 footer{margin-top:32px;padding-bottom:calc(24px + env(safe-area-inset-bottom));text-align:center}
 .page[hidden]{display:none}
 @media (prefers-reduced-transparency:reduce){header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.lines{list-style:none;margin:0 0 12px;padding:6px 16px}
+.lines li{padding:7px 0;overflow-wrap:anywhere}
+.lines a{text-decoration:none;font-weight:600}
 .ask{margin:24px 4px 10px;font-size:1.25rem}
