@@ -64,9 +64,7 @@ def havoc(url):
         if day(text):
             dates.append(day(text))
     if dates:
-        out["updated"] = max(dates)
-        if min(dates) != max(dates):
-            out["released"] = min(dates)
+        out["released"], out["updated"] = min(dates), max(dates)
     return out
 
 def chariz(url, ident):
@@ -74,6 +72,10 @@ def chariz(url, ident):
     info = json.loads(get(f"https://chariz.com/api/sileo/package/{ident}/info", b"{}"))
     if info.get("price"):
         out["price"] = info["price"]
+    # The version history lists every version with its date.
+    dates = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)', get(url + "/changelog"))
+    if dates:
+        out["released"], out["updated"] = min(dates), max(dates)
     return out
 
 def details(rows, catalog):

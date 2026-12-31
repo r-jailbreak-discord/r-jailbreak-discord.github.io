@@ -299,7 +299,7 @@ function releaseCell(t, info) {
   const head = el("summary"), words = el("span", undefined, "words");
   const updated = d.updated || (t.date && t.date.slice(0, 10));
   words.append(el("strong", t.name));
-  words.append(el("small", [updated && "Updated " + shortDay(updated), d.repo || t.repo].filter(Boolean).join(", ") || t.about));
+  words.append(el("small", [d.released ? "Released " + shortDay(d.released) : updated && "Updated " + shortDay(updated), d.repo || t.repo].filter(Boolean).join(", ") || t.about));
   head.append(words);
   if (d.price) head.append(el("span", d.price, "price"));
   box.append(head, el("p", d.about || t.about));
@@ -318,9 +318,12 @@ function releaseCell(t, info) {
 const json = name => fetch(name, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject());
 Promise.all([json("content/releases.json"), json("latest.json"), json("details.json").catch(() => ({}))]).then(([picks, auto, info]) => {
   const picked = new Set(picks.map(t => t.name.toLowerCase()));
-  $("picks").replaceChildren(...picks.map(t => releaseCell(t, info)));
-  $("auto").replaceChildren(...auto.filter(t => !picked.has(t.name.toLowerCase())).slice(0, 30).map(t => releaseCell(t, info)));
-}).catch(() => $("picks").replaceChildren(el("p", "Couldn't load this. Reload to try again.", "card")));
+  // One list, newest release first. Anything we can't link to is left out.
+  const day = t => (info[t.url] || {}).released || "";
+  const all = picks.concat(auto.filter(t => !picked.has(t.name.toLowerCase())).slice(0, 30))
+    .filter(t => /^https:\/\//.test(t.url || "")).sort((a, b) => day(b).localeCompare(day(a)));
+  $("releases").replaceChildren(...all.map(t => releaseCell(t, info)));
+}).catch(() => $("releases").replaceChildren(el("p", "Couldn't load this. Reload to try again.", "card")));
 
 json("feeds.json").then(({tools, news}) => {
   $("tools").replaceChildren(...tools.map(t => {
