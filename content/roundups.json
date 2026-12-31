@@ -1,0 +1,566 @@
+[
+ {
+  "list": 22,
+  "date": "2022-06-22",
+  "name": "3DAppVersionSpoofer",
+  "about": "A tweak to add app spoofing capabilities right from your 3D menu and prefs",
+  "url": "https://0xkuj.yourepo.com/pack/3dappversionspoofer",
+  "depiction": "https://0xkuj.yourepo.com/sileo/depiction/3dappversionspoofer",
+  "id": "com.0xkuj.3dappversionspoofer",
+  "price": "Free"
+ },
+ {
+  "list": 22,
+  "date": "2022-06-18",
+  "name": "DankTime",
+  "about": "Replaces 16:20 and 04:20 with 4:20 in the status bar!",
+  "url": "https://repo.bongs.rip/depiction/web/rip.bongs.danktime.html",
+  "depiction": "https://repo.bongs.rip/depiction/native/rip.bongs.danktime.json",
+  "id": "rip.bongs.danktime",
+  "price": "Free"
+ },
+ {
+  "list": 22,
+  "date": "2022-06-09",
+  "name": "Ambience",
+  "about": "Light up your room.",
+  "url": "https://havoc.app/package/ambience",
+  "depiction": "https://havoc.app/package/ambience/depiction.json",
+  "id": "com.cemck.ambience",
+  "price": "$3.99"
+ },
+ {
+  "list": 22,
+  "date": "2022-06-04",
+  "name": "AlwaysVPN",
+  "about": "Disallows apps opening without a VPN connection. *Configurable",
+  "url": "https://chariz.com/get/alwaysvpn",
+  "depiction": "https://chariz.com/api/sileo/package/com.ios.alwaysvpn/depiction.json",
+  "id": "com.ios.alwaysvpn",
+  "price": "Free"
+ },
+ {
+  "list": 21,
+  "date": "2022-05-31",
+  "name": "NotchBanners 2.0",
+  "about": "Banners from the notch!",
+  "url": "https://havoc.app/package/520011",
+  "depiction": "https://havoc.app/package/520011/depiction.json",
+  "id": "com.ginsu.notchbanners",
+  "price": "Free"
+ },
+ {
+  "list": 21,
+  "date": "2022-05-23",
+  "name": "YoutubeHomebarFix",
+  "about": "The latest YouTube has a bug where it refuses to hide the Home Bar indicator while in full screen. This fixes",
+  "url": "https://cydia.rob311.com/repo",
+  "depiction": null,
+  "id": "com.rob311.youtubehomebarfix",
+  "price": "Free"
+ },
+ {
+  "list": 21,
+  "date": "2022-05-13",
+  "name": "Cardculator",
+  "about": "Calculator, but smaller",
+  "url": "https://havoc.app/package/cardculator",
+  "depiction": "https://havoc.app/package/cardculator/depiction.json",
+  "id": "ovh.exerhythm.cardculator",
+  "price": "$1.99"
+ },
+ {
+  "list": 20,
+  "date": "2022-05-07",
+  "name": "YoutubeReborn",
+  "about": "YouTube Customizer",
+  "url": "https://frcoal.cfd",
+  "depiction": null,
+  "id": "h.ryan.youtubereborn",
+  "price": "Free"
+ },
+ {
+  "list": 20,
+  "date": "2022-05-05",
+  "name": "TextSearchPro2",
+  "about": "Search and translate immediately from the selection menu or CC",
+  "url": "https://havoc.app/package/textsearchpro2",
+  "depiction": "https://havoc.app/package/textsearchpro2/depiction.json",
+  "id": "com.ichitaso.textsearchpro2",
+  "price": "$1.99"
+ },
+ {
+  "list": 20,
+  "date": "2022-05-01",
+  "name": "Sydney",
+  "about": "Customise your Apple Pay cards!",
+  "url": "https://chariz.com/buy/sydney",
+  "depiction": "https://chariz.com/api/sileo/package/com.bank5ia.sydney/depiction.json",
+  "id": "com.bank5ia.sydney",
+  "price": "$2.49"
+ },
+ {
+  "list": 20,
+  "date": "2022-04-23",
+  "name": "ReverseNotifications",
+  "about": "A CarPlay inspired notifications look!",
+  "url": "https://havoc.app/package/reversenotifs",
+  "depiction": "https://havoc.app/package/reversenotifs/depiction.json",
+  "id": "com.synnyg.reversenotifications",
+  "price": "Free"
+ },
+ {
+  "list": 19,
+  "date": "2022-04-16",
+  "name": "Importcuts",
+  "about": "Import .shortcut files, even when unjailbroken",
+  "url": "https://0xilis.github.io/repo",
+  "depiction": null,
+  "id": "com.zachary7829.importcuts",
+  "price": "Free"
+ },
+ {
+  "list": 19,
+  "date": "2022-04-15",
+  "name": "Powercuts",
+  "about": "A library and additions to supercharge Shortcuts!",
+  "url": "https://chariz.com/get/powercuts",
+  "depiction": "https://repo.chariz.com/api/sileo/package/com.anthopak.powercuts/depiction.json",
+  "id": "com.anthopak.powercuts",
+  "price": "Free"
+ },
+ {
+  "list": 19,
+  "date": "2022-04-15",
+  "name": "NoFreeAppLimit",
+  "about": "Removes the 3 app limit for free developer accounts",
+  "url": "https://havoc.app/package/nofreeapplimit",
+  "depiction": "https://havoc.app/package/nofreeapplimit/depiction.json",
+  "id": "org.hahalosah.nofreeapplimit",
+  "price": "Free"
+ },
+ {
+  "list": 19,
+  "date": "2022-04-03",
+  "name": "Enmity",
+  "about": "The power of addons, all in your hand.",
+  "url": "https://enmity-mod.github.io/repo",
+  "depiction": "https://repo.enmity.app/depictions/enmity.json",
+  "id": "app.enmity",
+  "price": "Free"
+ },
+ {
+  "list": 19,
+  "date": "2022-03",
+  "name": "Anne",
+  "about": "Lock your hidden photos with FaceID",
+  "url": "https://havoc.app/package/anne",
+  "depiction": "https://havoc.app/package/anne/depiction.json",
+  "id": "me.lau.anne",
+  "price": "Free"
+ },
+ {
+  "list": 18,
+  "date": "2022-03-12",
+  "name": "Springlicious",
+  "about": "FOSS SpringBoard Customization Tweak",
+  "url": "https://0xilis.github.io/repo",
+  "depiction": null,
+  "id": "com.zachary7829.springlicious",
+  "price": "Free"
+ },
+ {
+  "list": 18,
+  "date": "2022-03-01",
+  "name": "Satellite",
+  "about": "A do not disturb indicator on the statusbar and ios 15 style notification pill!",
+  "url": "https://havoc.app/package/satellite",
+  "depiction": "https://havoc.app/package/satellite/depiction.json",
+  "id": "com.smokin1337.satellite",
+  "price": "Free"
+ },
+ {
+  "list": 18,
+  "date": "2022-02-25",
+  "name": "Checkl0ck",
+  "about": "FaceID/TouchID for A11 devices with checkm8 based jailbreaks",
+  "url": "https://havoc.app/package/checkl0ck",
+  "depiction": "https://havoc.app/package/checkl0ck/depiction.json",
+  "id": "com.foxfort.checkl0ck",
+  "price": "$3.49"
+ },
+ {
+  "list": 18,
+  "date": "2022-02-25",
+  "name": "ReturnGetVariable",
+  "about": "Unhide the Get Variable action on iOS 13.0-14.4.2",
+  "url": "https://0xilis.github.io/repo",
+  "depiction": null,
+  "id": "com.zachary7829.returngetvariable",
+  "price": "Free"
+ },
+ {
+  "list": 17,
+  "date": "2022-01-27",
+  "name": "PastCuts",
+  "about": "Import iOS 15+ shortcuts on iOS 13/14",
+  "url": "https://havoc.app/package/pastcuts",
+  "depiction": "https://havoc.app/package/pastcuts/depiction.json",
+  "id": "com.zachary7829.pastcuts",
+  "price": "Free"
+ },
+ {
+  "list": 17,
+  "date": "2022-01-25",
+  "name": "Zetsu",
+  "about": "Multitasking on iOS15 - iOS26.",
+  "url": "https://chariz.com/get/zetsu",
+  "depiction": "https://chariz.com/api/sileo/package/jp.dcsyhi.zetsu/depiction.json",
+  "id": "jp.dcsyhi.zetsu",
+  "price": "Free"
+ },
+ {
+  "list": 17,
+  "date": "2022-01-25",
+  "name": "RelocateMe",
+  "about": "Emulate iOS GPS Locations",
+  "url": "https://chariz.com/buy/relocate-me",
+  "depiction": "https://repo.chariz.com/api/sileo/package/me.midnightchips.relocateme/depiction.json",
+  "id": "me.midnightchips.relocateme",
+  "price": "$2.99"
+ },
+ {
+  "list": 16,
+  "date": "2022-01-08",
+  "name": "NoYtAds",
+  "about": "No Ads in YouTube",
+  "url": "https://0xilis.github.io/repo",
+  "depiction": null,
+  "id": "com.zachary7829.noytads",
+  "price": "Free"
+ },
+ {
+  "list": 16,
+  "date": "2022-01-07",
+  "name": "slowmo",
+  "about": "Slow Motion functionality for the Photos App. MIT License Copyright (c) 2022 Hearse Permission is hereby grant",
+  "url": "https://frcoal.cfd",
+  "depiction": null,
+  "id": "com.hearse.slowmo",
+  "price": "Free"
+ },
+ {
+  "list": 15,
+  "date": "2021-12-26",
+  "name": "BetterCC",
+  "about": "Customize your Control Center! Invisible Modules. Rearrange Connectivity Toggles. Change Modules Size. Weather",
+  "url": "https://havoc.app/package/bettercc",
+  "depiction": "https://havoc.app/package/bettercc/depiction.json",
+  "id": "com.miguelaka95.bettercc",
+  "price": "Free"
+ },
+ {
+  "list": 15,
+  "date": "2021-12-15",
+  "name": "Locsim",
+  "about": "Simulate GPS location system-wide",
+  "url": "https://udevsharold.github.io/repo/depictions/?p=com.udevs.locsim",
+  "depiction": null,
+  "id": "com.udevs.locsim",
+  "price": "Free"
+ },
+ {
+  "list": 15,
+  "date": "2021-12-11",
+  "name": "CalculatorHistory",
+  "about": "Calculator gains history!",
+  "url": "https://havoc.app/package/calchistory",
+  "depiction": "https://havoc.app/package/calchistory/depiction.json",
+  "id": "com.fiore.calculatorhistory",
+  "price": "Free"
+ },
+ {
+  "list": 15,
+  "date": "2021-12-01",
+  "name": "Cask 3",
+  "about": "Animated table scrolling",
+  "url": "https://chariz.com/get/cask-3",
+  "depiction": "https://chariz.com/api/sileo/package/com.ryannair05.cask3/depiction.json",
+  "id": "com.ryannair05.cask3",
+  "price": "Free",
+  "photos": [
+   "https://cdn.chariz.cloud/asset/cask-3/Rml8U0cq0s-wDdmszSXMkKjuzpVF01Ri/assets/MDwE15FDFmOmBS-KQNAVXsHlGOcrHxSoFybcKLkArieT2hyohSp9jxhMTJosx88WmEuKmcUO7lK9Uw1sWXuMyA.jpg",
+   "https://cdn.chariz.cloud/asset/cask-3/Rml8U0cq0s-wDdmszSXMkKjuzpVF01Ri/assets/PX9dhJuQIZKyw6SZp3hNP11kgqonctDL5u5gVGcC1GeGt6ztn7KuKolTp5pCMg11jWSw3fd0fXhnpAYZ93wj9A.png",
+   "https://cdn.chariz.cloud/asset/cask-3/Rml8U0cq0s-wDdmszSXMkKjuzpVF01Ri/assets/7VoQsEDp6xarqiPqK9YFpXey-mxOhfRL2RLkfjl0ZSG1J5W7l32k5hZjn0Y-i82JswHHH6Y2Y2HC01Huaq0Yow.jpg",
+   "https://cdn.chariz.cloud/asset/cask-3/Rml8U0cq0s-wDdmszSXMkKjuzpVF01Ri/assets/T-p0lhjrxMHXYxgC6d3BLAcbXCLquFovueMyD0Wg98PSshI75u43dtOMh1WgU5YYpDRRqyn67KHInOMKa265Zg.jpg"
+  ]
+ },
+ {
+  "list": 14,
+  "date": "2021-11-27",
+  "name": "Listening",
+  "about": "Toggle Transparency when paused and NoiseCancellation when playing!",
+  "url": "https://havoc.app/package/listening",
+  "depiction": "https://havoc.app/package/listening/depiction.json",
+  "id": "com.nahtedetihw.listening",
+  "price": "Free"
+ },
+ {
+  "list": 14,
+  "date": "2021-11-22",
+  "name": "TransparentDock",
+  "about": "",
+  "url": "https://chikuwajb.github.io/repo",
+  "depiction": null,
+  "id": "com.chikuwa.transparentdock",
+  "price": "Free"
+ },
+ {
+  "list": 14,
+  "date": "2021-11-17",
+  "name": "Asteroid14",
+  "about": "System-wide weather",
+  "url": "https://chariz.com/buy/asteroid",
+  "depiction": "https://repo.chariz.com/api/sileo/package/me.midnightchips.asteroid14/depiction.json",
+  "id": "me.midnightchips.asteroid14"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-19",
+  "name": "DoubleRecents",
+  "about": "Doubles the number of recent calls kept.",
+  "url": "https://repo.miro92.com",
+  "depiction": null,
+  "id": "com.miro.doublerecents",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-19",
+  "name": "SmartDND",
+  "about": "",
+  "url": "https://havoc.app/package/smartdnd",
+  "depiction": "https://havoc.app/package/smartdnd/depiction.json",
+  "id": "com.eliassfeir.SmartDND"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-18",
+  "name": "YellowPages",
+  "about": "Know the caller ID before answering.",
+  "url": "https://repo.miro92.com",
+  "depiction": null,
+  "id": "com.miro.yellowpages",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-18",
+  "name": "AirKeeper",
+  "about": "Control wireless policy for apps and daemons",
+  "url": "https://udevsharold.github.io/repo/depictions/?p=com.udevs.airkeeper",
+  "depiction": null,
+  "id": "com.udevs.airkeeper",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-16",
+  "name": "Dr4w",
+  "about": "You can draw and take screenshots anywhere.",
+  "url": "https://sugiuta.github.io/repo",
+  "depiction": null,
+  "id": "com.sugiuta.dr4w",
+  "price": "Free"
+ },
+ {
+  "list": 12,
+  "date": "2021-10-03",
+  "name": "AdsReward",
+  "about": "Auto skip video ads with rewards.",
+  "url": "https://repo.miro92.com",
+  "depiction": null,
+  "id": "com.miro.adsrewarder",
+  "price": "Free"
+ },
+ {
+  "list": 12,
+  "date": "2021-10-02",
+  "name": "YTETA",
+  "about": "Display the time when a YouTube video will end.",
+  "url": "https://havoc.app/package/yteta",
+  "depiction": "https://havoc.app/package/yteta/depiction.json",
+  "id": "com.icraze.yteta",
+  "price": "Free"
+ },
+ {
+  "list": 12,
+  "date": "2021-09-26",
+  "name": "PerfectCalc",
+  "about": "A tweak that keeps the calculations in the Calculator app",
+  "url": "https://repo.miro92.com",
+  "depiction": null,
+  "id": "com.miro.perfectcalc",
+  "price": "Free"
+ },
+ {
+  "list": 12,
+  "date": "2021-09-25",
+  "name": "Akara",
+  "about": "Minimal design without compromise",
+  "url": "https://chariz.com/buy/akara",
+  "depiction": "https://chariz.com/api/sileo/package/com.tr1fecta.akara/depiction.json",
+  "id": "com.tr1fecta.akara",
+  "price": "$2.49"
+ },
+ {
+  "list": 11,
+  "date": "2021-09-22",
+  "name": "AlwaysOnMusic",
+  "about": "",
+  "url": "https://repo.twickd.com/get/com.twickd.jez.alwaysonmusic",
+  "depiction": "https://repo.twickd.com/get/com.twickd.jez.alwaysonmusic/native",
+  "id": "com.twickd.jez.alwaysonmusic",
+  "price": "Free"
+ },
+ {
+  "list": 11,
+  "date": "2021-09-18",
+  "name": "AdvancedBrightnessSlider",
+  "about": "Tweak to dim the screen even further with the brightness slider in Control Center",
+  "url": "https://havoc.app/package/advancedbright",
+  "depiction": "https://havoc.app/package/advancedbright/depiction.json",
+  "id": "com.jschiefner.advancedbrightnessslider",
+  "price": "Free"
+ },
+ {
+  "list": 11,
+  "date": "2021-09-16",
+  "name": "Harpy Reloaded",
+  "about": "An application to manage your local network",
+  "url": "https://chariz.com/buy/harpy-reloaded",
+  "depiction": "https://repo.chariz.com/api/sileo/package/me.midnightchips.harpy-reloaded/depiction.json",
+  "id": "me.midnightchips.harpy-reloaded",
+  "price": "$1.99"
+ },
+ {
+  "list": 11,
+  "date": "2021-09-16",
+  "name": "Pencil Banner",
+  "about": "Apple Pencil banners!",
+  "url": "https://havoc.app/package/pencilbanner",
+  "depiction": "https://havoc.app/package/pencilbanner/depiction.json",
+  "id": "com.nahtedetihw.pencilbanner",
+  "price": "Free"
+ },
+ {
+  "list": 10,
+  "date": "2021-08-06",
+  "name": "NanoFi",
+  "about": "Speeds up iPhone to Apple Watch transfers.",
+  "url": "https://udevsharold.github.io/repo/depictions/?p=com.udevs.nanofi",
+  "depiction": null,
+  "id": "com.udevs.nanofi",
+  "price": "Free"
+ },
+ {
+  "list": 10,
+  "date": "2021-08-01",
+  "name": "ContactsExtended",
+  "about": "Adds features to the dialer's recents and contacts.",
+  "url": "https://0xkuj.yourepo.com/pack/contactsextended",
+  "depiction": "https://0xkuj.yourepo.com/sileo/depiction/contactsextended",
+  "id": "com.0xkuj.contactsextended",
+  "price": "$1.99"
+ },
+ {
+  "list": 8,
+  "date": "2021-07-17",
+  "name": "YTReExplore",
+  "about": "Swaps YouTube's Shorts tab for Explore.",
+  "url": "https://poomsmart.github.io/repo/depictions/ytreexplore.html",
+  "depiction": "https://poomsmart.github.io/repo/sileodepictions/ytreexplore.json",
+  "id": "com.ps.ytreexplore",
+  "price": "Free"
+ },
+ {
+  "list": 8,
+  "date": "2021-07-17",
+  "name": "uYou",
+  "about": "An alternative to YouTube Reborn.",
+  "url": "https://repo.miro92.com",
+  "depiction": null,
+  "id": "com.miro.uyou",
+  "price": "Free"
+ },
+ {
+  "list": 8,
+  "date": "2021-07-13",
+  "name": "MusicBanners",
+  "about": "Replaces the music HUD for context menu actions in Music.",
+  "url": "https://level3tjg.me/repo/depictions/?p=com.level3tjg.musicbanners",
+  "depiction": null,
+  "id": "com.level3tjg.musicbanners",
+  "price": "Free"
+ },
+ {
+  "list": 8,
+  "date": "2021-07-06",
+  "name": "Avya",
+  "about": "Hides notification banners.",
+  "url": "https://repo.packix.com/package/com.blackstar.avya",
+  "depiction": "https://repo.packix.com/depictions/com.blackstar.avya/depiction.json",
+  "id": "com.blackstar.avya",
+  "price": "Free"
+ },
+ {
+  "list": 8,
+  "date": "2021-07-06",
+  "name": "OneSettings",
+  "about": "Samsung One UI style Settings.",
+  "url": "https://chariz.com/buy/onesettings",
+  "depiction": "https://chariz.com/api/sileo/package/com.nightwind.onesettings/depiction.json",
+  "id": "com.nightwind.onesettings",
+  "price": "$1.49"
+ },
+ {
+  "list": 6,
+  "date": "2021-06-30",
+  "name": "NoVideoCameraBar",
+  "about": "Hides the bars in the camera.",
+  "url": "https://cydia.ichitaso.com/depiction/novideocamerabar.html",
+  "depiction": "https://cydia.ichitaso.com/depiction/novideocamerabar.json",
+  "id": "com.ichitaso.novideocamerabar",
+  "price": "Free"
+ },
+ {
+  "list": 6,
+  "date": "2021-06-29",
+  "name": "Macpass",
+  "about": "macOS-style login screen.",
+  "url": "https://nahtedetihw.github.io/depiction/web/com.nahtedetihw.macpass.html",
+  "depiction": "https://nahtedetihw.github.io/depiction/native/com.nahtedetihw.macpass.json",
+  "id": "com.nahtedetihw.macpass",
+  "price": "Free"
+ },
+ {
+  "list": 6,
+  "date": "2021-06-29",
+  "name": "Zenith",
+  "about": "An Apex-like tweak.",
+  "url": "https://havoc.app/package/zenith",
+  "depiction": "https://havoc.app/package/zenith/depiction.json",
+  "id": "com.muirey03.zenith",
+  "price": "Free"
+ },
+ {
+  "list": 6,
+  "date": "2021-06-24",
+  "name": "Gemini",
+  "about": "Control Center and notifications in the app switcher.",
+  "url": "https://havoc.app/package/gemini",
+  "depiction": "https://havoc.app/package/gemini/depiction.json",
+  "id": "com.galacticdev.gemini",
+  "price": "$1.99"
+ }
+]

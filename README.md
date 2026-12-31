@@ -22,3 +22,5 @@ Prices, dates and descriptions come from Havoc and Chariz. Tool versions come fr
 ## Device data
 
 `data.json` comes from [AppleDB](https://appledb.dev) (MIT) and refreshes every six hours.
+
+Older releases are listed in content/roundups.json. After editing it run `PYTHONPATH=scripts python3 scripts/roundups.py`.

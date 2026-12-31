@@ -41,6 +41,8 @@ def catalog():
             if page:
                 tweak["url"] = f"https://{page[1]}/package/{page[2]}" if page[1] else page.group(0)
                 tweak["about"] = f.get("Description", "").strip()[:110]
+            if page and f.get("SileoDepiction"):
+                tweak["sileo"] = f["SileoDepiction"]
             if "cydia::commercial" in f.get("Tag", ""):
                 tweak["paid"] = True
             old = tweak["kinds"].get(kind)
@@ -93,7 +95,7 @@ def main():
     listed = json.loads(pathlib.Path("content/releases.json").read_text()) + json.loads(pathlib.Path("latest.json").read_text())
     details.details(listed, found)
     details.feeds()
-    rows = [dict(id=i, **{k: v for k, v in t.items() if k not in ("about", "paid")}) for i, t in found.items()]
+    rows = [dict(id=i, **{k: v for k, v in t.items() if k not in ("about", "paid", "sileo")}) for i, t in found.items()]
     path.write_text(json.dumps(sorted(rows, key=lambda t: t["name"].lower()), separators=(",", ":"), ensure_ascii=False))
     print(len(rows), "tweaks")
 

@@ -40,6 +40,15 @@ def views(node):
         for child in node:
             yield from views(child)
 
+def pictures(depiction):
+    """Screenshots the store shows in its own listing."""
+    found = []
+    for view in views(depiction):
+        if view.get("class") == "DepictionScreenshotsView":
+            found += [s["url"] for s in view.get("screenshots", [])
+                      if str(s.get("url", "")).startswith("https://") and not s.get("video")]
+    return found[:4]
+
 def day(text):
     try:
         return datetime.strptime(text.strip(), "%B %d, %Y").date().isoformat()
@@ -55,7 +64,10 @@ def havoc(url):
             price = float(offer["price"])
             out["price"] = f"${price:.2f}" if price else "Free"
     dates = []
-    for view in views(json.loads(get(url + "/depiction.json"))):
+    depiction = json.loads(get(url + "/depiction.json"))
+    if pictures(depiction):
+        out["photos"] = pictures(depiction)
+    for view in views(depiction):
         text = str(view.get("markdown") or view.get("text") or "")
         if view.get("class") == "DepictionTableTextView" and view.get("title") == "iOS Versions":
             out["ios"] = str(view.get("text"))
@@ -97,6 +109,13 @@ def details(rows, catalog):
         except Exception as problem:
             print("details skipped:", url, problem)
             found = {**found, **old.get(url, {})}
+        if "photos" not in found and str(tweak.get("sileo", "")).startswith("https://"):
+            try:
+                shots = pictures(json.loads(get(tweak["sileo"])))
+                if shots:
+                    found["photos"] = shots
+            except Exception as problem:
+                print("photos skipped:", url, problem)
         if "price" not in found and not tweak.get("paid"):
             found["price"] = "Free"
         new[url] = found

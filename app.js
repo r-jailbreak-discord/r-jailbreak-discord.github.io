@@ -292,6 +292,20 @@ checker().catch(failed("result"));
 content("news", "news-list", "No news yet.", n => card(n.title, [el("p", n.status + ", " + n.date, "note"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
 const shortDay = text => new Date(text.length === 10 ? text + "T12:00:00" : text).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"});
 
+function photos(name, list) {
+  const strip = el("div", undefined, "photos");
+  list.forEach((src, i) => {
+    const img = el("img");
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.alt = name + " screenshot " + (i + 1);
+    img.onerror = () => img.remove();
+    img.src = src;
+    strip.append(img);
+  });
+  return strip;
+}
+
 // Each tweak is its own cell: name, price and date up front, the rest when opened.
 function releaseCell(t, info) {
   const d = info[t.url] || {};
@@ -303,6 +317,7 @@ function releaseCell(t, info) {
   head.append(words);
   if (d.price) head.append(el("span", d.price, "price"));
   box.append(head, el("p", d.about || t.about));
+  if (d.photos) box.append(photos(t.name, d.photos));
   const facts = el("dl");
   [["Price", d.price], ["Released", d.released && shortDay(d.released)], ["Updated", updated && shortDay(updated)],
    ["Version", t.version], ["Works on", d.ios]].forEach(([name, value]) => value && facts.append(el("dt", name), el("dd", value)));
@@ -316,13 +331,17 @@ function releaseCell(t, info) {
 }
 
 const json = name => fetch(name, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject());
-Promise.all([json("content/releases.json"), json("latest.json"), json("details.json").catch(() => ({}))]).then(([picks, auto, info]) => {
+Promise.all([json("content/releases.json"), json("latest.json"), json("details.json").catch(() => ({}))]).then(async ([picks, auto, info]) => {
   const picked = new Set(picks.map(t => t.name.toLowerCase()));
   // One list, newest release first. Anything we can't link to is left out.
   const day = t => (info[t.url] || {}).released || "";
   const all = picks.concat(auto.filter(t => !picked.has(t.name.toLowerCase())).slice(0, 30))
     .filter(t => /^https:\/\//.test(t.url || "")).sort((a, b) => day(b).localeCompare(day(a)));
-  $("releases").replaceChildren(...all.map(t => releaseCell(t, info)));
+  const older = await json("roundups.json").catch(() => []);
+  const have = new Set(all.map(t => t.name.toLowerCase()));
+  const cells = all.map(t => [day(t), releaseCell(t, info)])
+    .concat(older.filter(t => !have.has(t.name.toLowerCase())).map(t => [t.date, olderCell(t)]));
+  $("releases").replaceChildren(...cells.sort((a, b) => b[0].localeCompare(a[0])).map(c => c[1]));
 }).catch(() => $("releases").replaceChildren(el("p", "Couldn't load this. Reload to try again.", "card")));
 
 json("feeds.json").then(({tools, news}) => {
@@ -343,3 +362,20 @@ json("feeds.json").then(({tools, news}) => {
     return row;
   }));
 }).catch(failed("tools"));
+
+// Older releases: the same cell, with screenshots instead of preview links.
+function olderCell(t) {
+  const site = new URL(t.url).hostname.replace(/^(www|repo|cydia)\./, "");
+  const box = el("details", undefined, "cell"), head = el("summary"), words = el("span", undefined, "words");
+  const when = t.date.length === 7 ? new Date(t.date + "-15T12:00:00").toLocaleDateString(undefined, {month: "long", year: "numeric"}) : shortDay(t.date);
+  words.append(el("strong", t.name), el("small", "Listed " + when + ", " + site));
+  head.append(words);
+  if (t.price) head.append(el("span", t.price, "price"));
+  box.append(head);
+  if (t.about) box.append(el("p", t.about));
+  if (t.photos) box.append(photos(t.name, t.photos));
+  const go = link((t.price && t.price !== "Free" ? "Buy on " : "View on ") + site, t.url);
+  go.className = "go";
+  box.append(go);
+  return box;
+}
