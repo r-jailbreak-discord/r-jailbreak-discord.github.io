@@ -20,6 +20,12 @@ function card(title, lines, cls) {
   lines.filter(Boolean).forEach(line => box.append(typeof line === "string" ? el("p", line) : line));
   return box;
 }
+function fold(title, lines, cls) {
+  const box = el("details", undefined, cls);
+  box.append(el("summary", title));
+  lines.filter(Boolean).forEach(line => box.append(typeof line === "string" ? el("p", line) : line));
+  return box;
+}
 
 function compare(a, b) {
   const parts = v => v.split(" ")[0].split(".").map(Number);
@@ -43,65 +49,52 @@ let exploits = [];
 const inRange = (e, v) => compare(v, e.from) >= 0 && compare(v, e.to) <= 0 && !/^27\.3/.test(v);
 
 let warning;
-function warningCard() {
-  const list = el("ul");
-  warning.names.forEach(n => list.append(el("li", n)));
-  return card(warning.title, [warning.text, list, el("p", "List checked " + warning.checked + ". No links on purpose.", "dim")], "verdict bad");
+function warningBox() {
+  return fold(warning.title, [warning.text, el("p", warning.names.join(", ") + "."), el("p", "Checked " + warning.checked + ". No links on purpose.", "note")], "alone");
 }
 
 function advise(data, device, row) {
-  const newer = device.versions.filter(r => compare(r.v, row.v) > 0 && !/beta|RC/i.test(r.v));
-  const signedWithJb = device.versions.filter(r => r.s && r.j.length && !/beta|RC/i.test(r.v))
-    .sort((a, b) => compare(b.v, a.v))[0];
+  const stable = r => !/beta|RC/i.test(r.v);
+  const target = device.versions.filter(r => r.s && r.j.length && stable(r)).sort((a, b) => compare(b.v, a.v))[0];
+  const exploit = /^iP(hone|ad)/.test(device.id) && exploits.find(e => inRange(e, row.v));
+  const noAuto = "Turn off automatic updates in Settings, General, Software Update.";
   const out = [];
   if (row.j.length) {
-    out.push(card("Stay on " + row.v, [
-      "A jailbreak supports your device on this version:", toolList(data, row),
-      "Turn off automatic updates: Settings, General, Software Update, Automatic Updates."], "verdict good"));
-  } else if (/^iP(hone|ad)/.test(device.id) && exploits.some(e => inRange(e, row.v))) {
-    const e = exploits.find(x => inRange(x, row.v));
-    out.push(card("Stay on " + row.v + ". Do not update", [
-      "No public jailbreak yet, but " + e.name + " works on iOS " + e.from + " to " + e.to + " and is fixed in later versions.",
-      e.devices.includes(device.id)
-        ? "Your device is on its list. Support also depends on the exact build."
-        : "Your device is not on its list yet. It may be added, so staying costs you the least.",
-      e.kind + ".",
-      link(e.name + " project page", e.link),
-      "Turn off automatic updates: Settings, General, Software Update, Automatic Updates."], "verdict good"));
-  } else if (signedWithJb && compare(signedWithJb.v, row.v) !== 0) {
-    out.push(card((compare(signedWithJb.v, row.v) > 0 ? "You can update to " : "You can restore to ") + signedWithJb.v, [
-      "Nothing supports " + row.v + " yet, but Apple is still signing " + signedWithJb.v + ", which has:",
-      toolList(data, signedWithJb),
-      "Install that exact version, not the newest one. Ask in the server before you start, and back up first."], "verdict warn"));
+    out.push(card("Stay on " + row.v, ["You can jailbreak this now with:", toolList(data, row), noAuto], "verdict good"));
+  } else if (exploit) {
+    out.push(card("Don't update", [
+      "There's no jailbreak for " + row.v + " yet. " + exploit.name + " is a kernel exploit for iOS " + exploit.from + " to " + exploit.to + ", and later versions fix it.",
+      exploit.devices.includes(device.id) ? "Your device is on its list, though not every build works." : "Your device isn't on its list yet.",
+      noAuto, link(exploit.name + " on GitHub", exploit.link)], "verdict good"));
+  } else if (target && compare(target.v, row.v) !== 0) {
+    out.push(card((compare(target.v, row.v) > 0 ? "Update to " : "You can restore to ") + target.v, [
+      "Nothing works on " + row.v + " yet. Apple still signs " + target.v + ", which has:",
+      toolList(data, target),
+      "Install that version, not the newest one. Back up first and ask in the server."], "verdict warn"));
   } else {
-    out.push(card("No public jailbreak for " + row.v, [
-      newer.length
-        ? "Stay here if you want to jailbreak later. Older versions are more likely to get support than newer ones."
-        : "This is the newest version listed for your device. Do not update further when a new one appears, if you want to jailbreak later.",
-      "Update if you need the security fixes or an app that requires it. You usually cannot go back."], "verdict bad"));
+    out.push(card("No jailbreak yet", [
+      "Nothing public works on " + row.v + ". Stay on the lowest iOS you can if you want one later.",
+      "Update only if you need a security fix or an app requires it. You usually can't go back."], "verdict bad"));
   }
   // TrollStore uses a CoreTrust bug, not a jailbreak, so AppleDB does not list it here.
   const troll = /^(iPhone|iPad|iPod)/.test(device.id) && ((compare(row.v, "14.0") >= 0 && compare(row.v, "16.6.1") <= 0) || compare(row.v, "17.0") === 0);
-  if (troll) out.push(card("TrollStore may work here", [
-    "It covers iOS 14.0 to 16.6.1, 16.7 RC and 17.0. It installs apps permanently without a jailbreak.",
-    link("TrollStore", "https://github.com/opa334/TrollStore")]));
   const signed = device.versions.filter(r => r.s).map(r => r.v);
-  out.push(card("Versions Apple is signing for this device", [
-    signed.length ? signed.join(", ") : "None listed.",
-    el("p", "Only signed versions can normally be installed.", "dim")]));
-  out.splice(1, 0, card("The usual advice", ["Stay on the lowest iOS you can. When a new exploit comes out, don't update, even if there is no jailbreak yet."]));
-  if (exploits.some(e => inRange(e, row.v))) out.splice(2, 0, warningCard());
+  const more = el("div", undefined, "group");
+  if (troll) more.append(fold("TrollStore works here", ["It installs apps permanently without a jailbreak. It covers iOS 14.0 to 16.6.1, 16.7 RC and 17.0.", link("TrollStore on GitHub", "https://github.com/opa334/TrollStore")]));
+  more.append(fold("What Apple is signing", [signed.length ? signed.join(", ") : "Nothing listed.", el("p", "You can normally only install signed versions.", "note")]));
+  out.push(more);
+  if (exploits.some(e => inRange(e, row.v))) out.push(warningBox());
   return out;
 }
 
 // How hard the chip is to break into. Higher is better for jailbreaking.
 function chip(device) {
   const m = /^([AM])(\d+)/.exec(device.chip);
-  if (!m) return {rank: 0, note: "Chip protection not listed."};
+  if (!m) return {rank: 0, note: "No chip information."};
   const n = Number(m[2]);
-  if (m[1] === "A" && n <= 11) return {rank: 3, note: "Has the checkm8 boot ROM bug, which Apple cannot patch."};
+  if (m[1] === "A" && n <= 11) return {rank: 3, note: "Has checkm8, a boot ROM bug Apple can't patch."};
   if ((m[1] === "A" && n >= 19) || (m[1] === "M" && n >= 5)) return {rank: 1, note: "Has Memory Integrity Enforcement, which makes jailbreaks much harder."};
-  return {rank: 2, note: "Depends on software bugs, so the iOS version on it matters most."};
+  return {rank: 2, note: "Needs software bugs, so the iOS version matters most."};
 }
 
 function facts(device) {
@@ -111,31 +104,44 @@ function facts(device) {
   return {jb, now, exploit, chip: chip(device), score: (now ? 100 : 0) + (jb ? 10 : 0) + chip(device).rank + (exploit ? 0.5 : 0)};
 }
 
+// Device lists grouped by kind, newest first.
+function addDevices(select, devices) {
+  [["iPhone", "iPhone"], ["iPad", "iPad"], ["iPod", "iPod touch"], ["AppleTV", "Apple TV"]].forEach(([prefix, label]) => {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    devices.forEach((d, i) => d.id.startsWith(prefix) && group.append(new Option(d.name, i)));
+    select.append(group);
+  });
+}
+
 function compareDevices(data) {
   const picks = [$("first"), $("second")];
-  picks.forEach(p => data.devices.forEach((d, i) => p.add(new Option(d.name + " (" + d.id + ")", i))));
+  picks.forEach(p => addDevices(p, data.devices));
   function show() {
     const two = picks.map(p => data.devices[p.value]);
     if (!two[0] || !two[1]) return $("comparison").replaceChildren();
     const info = two.map(facts);
     const best = info[0].score === info[1].score ? -1 : info[0].score > info[1].score ? 0 : 1;
     const short = d => d.name.replace(/ Wi-Fi.*$/, "");
+    const title = best < 0 ? "No real difference" : "Get the " + short(two[best]);
+    const why = best < 0 ? "Neither is better for jailbreaking." : "It's the better one for jailbreaking.";
     const neither = !info[0].now && !info[1].now;
-    const answer = (best < 0
-      ? "For jailbreaking there is no real difference between these two."
-      : "For jailbreaking, get the " + short(two[best]) + " (" + two[best].chip + ").") +
-      (neither ? " Neither can be put on a jailbreakable version today." : "") +
-      " If you don't care about jailbreaking, get the one you like best.";
+    const rest = (neither ? " Neither can be put on a jailbreakable version today." : "") + " If you don't plan to jailbreak, pick the one you like.";
     const copy = el("button", "Copy answer");
     copy.type = "button";
-    copy.onclick = () => navigator.clipboard.writeText(answer + " " + location.href).then(() => copy.textContent = "Copied");
-    $("comparison").replaceChildren(card("Short answer", [answer, copy], "verdict " + (neither ? "warn" : "good")),
-      ...two.map((d, i) => card(short(d), [
-        d.chip + ". " + info[i].chip.note,
-        info[i].now ? "Jailbreakable version Apple still signs: " + info[i].now.v + "."
-          : info[i].jb ? "Newest version with a jailbreak: " + info[i].jb.v + ". Apple no longer signs one, so you would need a unit already on it."
-          : "No public jailbreak for any version of this device yet.",
-        info[i].exploit && "A unit still on iOS " + info[i].exploit.from + " to " + info[i].exploit.to + " can use the " + info[i].exploit.name + " kernel exploit. That is not a jailbreak, and a shop cannot promise which version is installed."])));
+    copy.onclick = () => navigator.clipboard.writeText(title + ". " + why + rest + " " + location.href).then(() => copy.textContent = "Copied");
+    const details = el("div", undefined, "group");
+    two.forEach((d, i) => {
+      const box = fold(short(d).includes(d.chip) ? short(d) : short(d) + ", " + d.chip, [
+        info[i].chip.note,
+        info[i].now ? "Apple still signs " + info[i].now.v + ", which can be jailbroken."
+          : info[i].jb ? "Jailbreaks stop at " + info[i].jb.v + ", which Apple no longer signs."
+          : "No public jailbreak for any version yet.",
+        info[i].exploit && "On iOS " + info[i].exploit.from + " to " + info[i].exploit.to + " it can run the " + info[i].exploit.name + " kernel exploit, which isn't a jailbreak. Shops can't promise a version."]);
+      box.open = true;
+      details.append(box);
+    });
+    $("comparison").replaceChildren(card(title, [why + rest, copy], "verdict " + (neither ? "warn" : "good")), details);
     history.replaceState(null, "", "?a=" + encodeURIComponent(two[0].id) + "&b=" + encodeURIComponent(two[1].id) + "#compare");
   }
   picks.forEach(p => p.onchange = show);
@@ -151,18 +157,24 @@ async function checker() {
   const data = await (await fetch("data.json")).json();
   exploits = await (await fetch("content/exploits.json", {cache: "no-cache"})).json();
   warning = await (await fetch("content/warnings.json", {cache: "no-cache"})).json();
-  $("warning").replaceChildren(warningCard());
+  $("warning").replaceChildren(warningBox());
   compareDevices(data);
   const device = $("device"), version = $("version");
-  data.devices.forEach((d, i) => device.add(new Option(d.name + " (" + d.id + ")", i)));
+  addDevices(device, data.devices);
   function chosen() { return data.devices[device.value]; }
   function fill() {
-    version.length = 1;
+    version.value = "";
     $("result").replaceChildren();
     const d = chosen();
     version.disabled = !d;
-    version.options[0].text = d ? "Choose your version" : "Choose a device first";
-    if (d) [...d.versions].sort((a, b) => compare(b.v, a.v)).forEach(r => version.add(new Option(r.v, r.v)));
+    version.querySelectorAll("optgroup").forEach(g => g.remove());
+    if (!d) return;
+    let group;
+    [...d.versions].sort((a, b) => compare(b.v, a.v)).forEach(r => {
+      const major = "iOS " + r.v.split(".")[0].split(" ")[0];
+      if (!group || group.label !== major) { group = document.createElement("optgroup"); group.label = major; version.append(group); }
+      group.append(new Option(r.v, r.v));
+    });
   }
   function show() {
     const d = chosen(), row = d && d.versions.find(r => r.v === version.value);
@@ -178,7 +190,7 @@ async function checker() {
 
 async function content(name, target, empty, draw) {
   const items = await (await fetch("content/" + name + ".json", {cache: "no-cache"})).json();
-  $(target).replaceChildren(...(items.length ? items.map(draw) : [card("Nothing here yet", [empty])]));
+  $(target).replaceChildren(...(items.length ? items.map(draw) : [el("p", empty, "card")]));
   return items;
 }
 
@@ -186,7 +198,8 @@ function tagCard(tag) {
   const copy = el("button", "Copy");
   copy.type = "button";
   copy.onclick = () => navigator.clipboard.writeText(tag.text).then(() => copy.textContent = "Copied");
-  return card(tag.name, [el("p", tag.text, "body"), copy]);
+  const links = (tag.links || []).map(l => el("p")).map((p, i) => (p.append(link(tag.links[i].label, tag.links[i].url)), p));
+  return fold(tag.name, [el("p", tag.text, "body"), ...links, copy]);
 }
 
 let tags = [];
@@ -215,6 +228,6 @@ route();
 
 const failed = target => () => $(target).replaceChildren(card("Couldn't load this", ["Reload the page to try again."]));
 checker().catch(failed("result"));
-content("news", "news-list", "No news posted.", n => card(n.title, [el("p", n.date + " · " + n.status, "dim"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
-content("issues", "issue-list", "No issues posted.", i => card(i.title, [i.answer])).catch(failed("issue-list"));
-content("tags", "tag-list", "Tags have not been added yet.", tagCard).then(items => tags = items).catch(failed("tag-list"));
+content("news", "news-list", "No news yet.", n => card(n.title, [el("p", n.status + ", " + n.date, "note"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
+content("issues", "issue-list", "No fixes yet.", i => fold(i.title, [i.answer])).catch(failed("issue-list"));
+content("tags", "tag-list", "No tags yet. Moderators can import them from GIR.", tagCard).then(items => tags = items).catch(failed("tag-list"));

@@ -1,6 +1,26 @@
 {
-  "title": "Don't install tools built on Terminus",
-  "text": "Many appeared within days of the exploit. They are not recommended here, not trusted and not reviewed by us. They may crash or boot loop your device, lose data, or be something other than they claim. A tool that is not listed is not safer. Ready-made IPA files from other people are the biggest risk.",
-  "checked": "2026-12-30",
-  "names": ["lara-f2", "Cyanide-terminus and its forks", "penumbra and its forks", "Dopamine_Terminus, DopaminePW and other Dopamine forks (not the official Dopamine)", "TrollStore-Terminus (not the official TrollStore)", "Sileo-lite", "Hvrizxn", "amstike", "Fluidity", "Glasser", "FontSwap", "ios-cylinder", "CameraTorch", "ios-flagflipper", "L1ght", "jinsb", "ADAM", "Gnoix bypass plugin", "17pro-Terminus, Terminus-ipa, terminus-iphone-air and other repackaged builds"]
+ "title": "Don't install tools built on Terminus",
+ "text": "We haven't reviewed any of these and don't recommend them. They could boot loop your device, lose data or not be what they say. Be most careful with IPA files other people built. Unlisted doesn't mean safe.",
+ "checked": "2026-12-30",
+ "names": [
+  "lara-f2",
+  "Cyanide-terminus and its forks",
+  "penumbra and its forks",
+  "Dopamine_Terminus, DopaminePW and other Dopamine forks (not the official Dopamine)",
+  "TrollStore-Terminus (not the official TrollStore)",
+  "Sileo-lite",
+  "Hvrizxn",
+  "amstike",
+  "Fluidity",
+  "Glasser",
+  "FontSwap",
+  "ios-cylinder",
+  "CameraTorch",
+  "ios-flagflipper",
+  "L1ght",
+  "jinsb",
+  "ADAM",
+  "Gnoix bypass plugin",
+  "17pro-Terminus, Terminus-ipa, terminus-iphone-air and other repackaged builds"
+ ]
 }

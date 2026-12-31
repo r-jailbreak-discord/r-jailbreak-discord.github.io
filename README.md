@@ -1,6 +1,6 @@
 # r/jailbreak Discord toolbox
 
-Check whether a device can be jailbroken, whether to update, and find common fixes and tags.
+Jailbreak checker, buying advice, news, fixes and tags.
 
 ## Editing (on github.com, no tools needed)
 
@@ -13,6 +13,10 @@ Open a file in `content/`, press the pencil, edit, and commit. The site updates 
 - `news.json`: date, status, title, detail and a source link
 
 This repository is public. Do not put member data, tokens or moderator-only notes in it.
+
+## Tags from GIR
+
+See the top of `scripts/import_tags.py`. Images attached to tags are not copied.
 
 ## Device data
 

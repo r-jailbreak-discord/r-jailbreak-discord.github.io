@@ -2,50 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>r/jailbreak Discord toolbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>r/jailbreak Discord</title>
+<meta name="description" content="Can your device be jailbroken, and should you update?">
 <link rel="icon" href="data:,">
-<meta name="description" content="Check whether your device can be jailbroken and whether you should update.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>r/jailbreak Discord</h1>
-  <nav>
-    <a href="#check">Check my device</a><a href="#compare">Which to get?</a><a href="#news">News</a><a href="#issues">Common issues</a><a href="#tags">Tags</a>
+  <p class="brand">r/jailbreak Discord</p>
+  <nav aria-label="Sections">
+    <a href="#check">Check</a><a href="#compare">Compare</a><a href="#news">News</a><a href="#fixes">Fixes</a><a href="#tags">Tags</a>
   </nav>
 </header>
 <main>
   <section id="check" class="page">
-    <div class="card">
-      <label for="device">Device</label>
-      <select id="device"><option value="">Choose your device</option></select>
-      <label for="version">iOS version (Settings, General, About)</label>
-      <select id="version" disabled><option value="">Choose a device first</option></select>
+    <h1>Should you update?</h1>
+    <div class="group">
+      <label class="row"><span>Device</span><select id="device"><option value="">Choose</option></select></label>
+      <label class="row"><span>iOS</span><select id="version" disabled><option value="">Choose</option></select></label>
     </div>
+    <p class="hint">Both are in Settings, General, About.</p>
     <div id="result" aria-live="polite"></div>
   </section>
   <section id="compare" class="page">
-    <div class="card">
-      <label for="first">First device</label><select id="first"><option value="">Choose a device</option></select>
-      <label for="second">Second device</label><select id="second"><option value="">Choose a device</option></select>
+    <h1>Which one to get?</h1>
+    <div class="group">
+      <label class="row"><span>This</span><select id="first"><option value="">Choose</option></select></label>
+      <label class="row"><span>Or this</span><select id="second"><option value="">Choose</option></select></label>
     </div>
     <div id="comparison" aria-live="polite"></div>
   </section>
-  <section id="news" class="page"><div id="warning"></div><div id="news-list"></div></section>
-  <section id="issues" class="page">
-    <input type="search" class="search" data-list="issue-list" placeholder="Search issues" aria-label="Search issues">
-    <div id="issue-list"></div>
+  <section id="news" class="page">
+    <h1>News</h1>
+    <div id="news-list"></div>
+    <div id="warning"></div>
+  </section>
+  <section id="fixes" class="page">
+    <h1>Fixes</h1>
+    <input type="search" class="search" data-list="issue-list" placeholder="Search" aria-label="Search fixes">
+    <div id="issue-list" class="group"></div>
   </section>
   <section id="tags" class="page">
-    <input type="search" class="search" data-list="tag-list" placeholder="Search tags" aria-label="Search tags">
-    <div id="tag-list"></div>
-    <p><button type="button" id="backup">Download a backup</button></p>
+    <h1>Tags</h1>
+    <input type="search" class="search" data-list="tag-list" placeholder="Search" aria-label="Search tags">
+    <div id="tag-list" class="group"></div>
+    <button type="button" id="backup" class="plain">Download a backup</button>
   </section>
 </main>
 <footer>
-  <p>Run by the community. Not affiliated with Apple or Reddit. Device and jailbreak data from <a href="https://appledb.dev">AppleDB</a>.</p>
-  <p><a href="https://github.com/r-jailbreak-discord/r-jailbreak-discord.github.io/tree/main/content">Moderators: edit tags, issues and news</a></p>
+  <p>Community run, not part of Apple or Reddit. Data from <a href="https://appledb.dev">AppleDB</a>.</p>
+  <p><a href="https://github.com/r-jailbreak-discord/r-jailbreak-discord.github.io/tree/main/content">Edit this site (moderators)</a></p>
 </footer>
 <script src="app.js"></script>
 </body>

@@ -1,6 +1,6 @@
 [
-  {"title": "The jailbreak is gone after a restart", "answer": "Semi-untethered jailbreaks turn off when the device restarts. Open the jailbreak app and run it again. Semi-tethered ones need a computer again."},
-  {"title": "A tweak is installed but does nothing", "answer": "Check the tweak supports your iOS version and your kind of jailbreak (rootless or rootful). Then respring, or do a userspace reboot from the jailbreak app."},
-  {"title": "Stuck in a boot loop or safe mode", "answer": "Restart and do not run the jailbreak yet. Remove the last tweak you added, ideally from safe mode. Restoring usually installs the newest signed iOS, so ask for help before you restore."},
-  {"title": "Should I press Restore or Erase All Content?", "answer": "Not without asking first. A normal restore updates to the newest signed iOS, which may have no jailbreak. Use the jailbreak app's own remove option when you want to go back to stock."}
+  {"title": "Jailbreak gone after a restart", "answer": "Normal for semi-untethered jailbreaks. Open the app and jailbreak again. Semi-tethered ones need a computer."},
+  {"title": "Tweak installed but not working", "answer": "Check it supports your iOS version and your kind of jailbreak, rootless or rootful. Then respring or do a userspace reboot."},
+  {"title": "Boot loop or safe mode", "answer": "Restart without jailbreaking. Remove the last tweak you added. Ask before restoring, since that usually installs the newest iOS."},
+  {"title": "Thinking about Restore or Erase All Content", "answer": "Ask first. A restore updates you, possibly to a version with no jailbreak. Use the jailbreak app's remove option instead."}
 ]
