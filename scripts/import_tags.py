@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Turn a GIR export into content/tags.json.
+"""Turn a GIR export into tags.json.
+
+Tags are not on the site yet. This repository is public, so keep the export and tags.json out of it.
 
 Whoever hosts GIR runs:
   mongoexport --db=botty --collection=guilds --fields=tags --jsonArray --out=guilds.json
@@ -20,8 +22,8 @@ def main(path):
                      if len(b) == 2 and b[0] and str(b[1]).startswith("https://")]
             tags[tag["name"]] = {"name": tag["name"], "text": tag["content"], **({"links": links} if links else {})}
     if not tags:
-        sys.exit("No tags found. tags.json is unchanged.")
-    out = pathlib.Path(__file__).resolve().parent.parent / "content" / "tags.json"
+        sys.exit("No tags found. Nothing was written.")
+    out = pathlib.Path("tags.json")
     out.write_text(json.dumps([tags[n] for n in sorted(tags, key=str.lower)], indent=1, ensure_ascii=False) + "\n")
     print(len(tags), "tags written to", out)
 

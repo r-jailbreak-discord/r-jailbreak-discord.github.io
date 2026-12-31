@@ -194,24 +194,6 @@ async function content(name, target, empty, draw) {
   return items;
 }
 
-function tagCard(tag) {
-  const copy = el("button", "Copy");
-  copy.type = "button";
-  copy.onclick = () => navigator.clipboard.writeText(tag.text).then(() => copy.textContent = "Copied");
-  const links = (tag.links || []).map(l => el("p")).map((p, i) => (p.append(link(tag.links[i].label, tag.links[i].url)), p));
-  return fold(tag.name, [el("p", tag.text, "body"), ...links, copy]);
-}
-
-let tags = [];
-$("backup").onclick = () => {
-  const file = URL.createObjectURL(new Blob([JSON.stringify(tags, null, 2)], {type: "application/json"}));
-  const a = document.createElement("a");
-  a.href = file;
-  a.download = "tags-" + new Date().toISOString().slice(0, 10) + ".json";
-  a.click();
-  URL.revokeObjectURL(file);
-};
-
 document.querySelectorAll(".search").forEach(box => box.oninput = () => {
   const words = box.value.toLowerCase();
   [...$(box.dataset.list).children].forEach(c => c.hidden = !c.textContent.toLowerCase().includes(words));
@@ -230,4 +212,3 @@ const failed = target => () => $(target).replaceChildren(card("Couldn't load thi
 checker().catch(failed("result"));
 content("news", "news-list", "No news yet.", n => card(n.title, [el("p", n.status + ", " + n.date, "note"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
 content("issues", "issue-list", "No fixes yet.", i => fold(i.title, [i.answer])).catch(failed("issue-list"));
-content("tags", "tag-list", "No tags yet. Moderators can import them from GIR.", tagCard).then(items => tags = items).catch(failed("tag-list"));
