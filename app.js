@@ -242,7 +242,7 @@ $("tweak-name").oninput = tweakAnswer;
 
 document.querySelectorAll(".search[data-list]").forEach(box => box.oninput = () => {
   const words = box.value.toLowerCase();
-  $(box.dataset.list).querySelectorAll("li, details").forEach(c => c.hidden = !c.textContent.toLowerCase().includes(words));
+  $(box.dataset.list).querySelectorAll("details").forEach(c => c.hidden = !c.textContent.toLowerCase().includes(words));
 });
 
 function route() {
@@ -257,19 +257,53 @@ route();
 const failed = target => () => $(target).replaceChildren(el($(target).tagName === "UL" ? "li" : "p", "Couldn't load this. Reload to try again."));
 checker().catch(failed("result"));
 content("news", "news-list", "No news yet.", n => card(n.title, [el("p", n.status + ", " + n.date, "note"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
-// One line per tweak: the name links to its store page, then what it does.
-function releaseLine(t) {
-  const row = el("li");
-  row.append(t.url ? link(t.name, t.url) : el("strong", t.name), " - " + t.about);
-  return row;
+const shortDay = text => new Date(text.length === 10 ? text + "T12:00:00" : text).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"});
+
+// Each tweak is its own cell: name, price and date up front, the rest when opened.
+function releaseCell(t, info) {
+  const d = info[t.url] || {};
+  const box = el("details", undefined, "cell");
+  const head = el("summary"), words = el("span", undefined, "words");
+  const updated = d.updated || (t.date && t.date.slice(0, 10));
+  words.append(el("strong", t.name));
+  words.append(el("small", [updated && "Updated " + shortDay(updated), d.repo || t.repo].filter(Boolean).join(", ") || t.about));
+  head.append(words);
+  if (d.price) head.append(el("span", d.price, "price"));
+  box.append(head, el("p", d.about || t.about));
+  const facts = el("dl");
+  [["Price", d.price], ["Released", d.released && shortDay(d.released)], ["Updated", updated && shortDay(updated)],
+   ["Version", t.version], ["Works on", d.ios]].forEach(([name, value]) => value && facts.append(el("dt", name), el("dd", value)));
+  if (facts.children.length) box.append(facts);
+  if (t.url) {
+    const go = link((d.price && d.price !== "Free" ? "Buy on " : "View on ") + (d.repo || t.repo || "the store"), t.url);
+    go.className = "go";
+    box.append(go);
+  }
+  return box;
 }
+
 const json = name => fetch(name, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject());
-Promise.all([json("content/releases.json"), json("latest.json")]).then(([picks, auto]) => {
+Promise.all([json("content/releases.json"), json("latest.json"), json("details.json").catch(() => ({}))]).then(([picks, auto, info]) => {
   const picked = new Set(picks.map(t => t.name.toLowerCase()));
-  $("picks").replaceChildren(...picks.map(releaseLine));
-  $("auto").replaceChildren(...auto.filter(t => !picked.has(t.name.toLowerCase())).slice(0, 30).map(releaseLine));
-  $("copy-tag").onclick = e => {
-    const text = "**Recently Released**\n" + picks.map(t => (t.url ? "[" + t.name + "](<" + t.url + ">)" : t.name) + " - " + t.about).join("\n");
-    navigator.clipboard.writeText(text).then(() => e.target.textContent = "Copied");
-  };
-}).catch(failed("picks"));
+  $("picks").replaceChildren(...picks.map(t => releaseCell(t, info)));
+  $("auto").replaceChildren(...auto.filter(t => !picked.has(t.name.toLowerCase())).slice(0, 30).map(t => releaseCell(t, info)));
+}).catch(() => $("picks").replaceChildren(el("p", "Couldn't load this. Reload to try again.", "card")));
+
+json("feeds.json").then(({tools, news}) => {
+  $("tools").replaceChildren(...tools.map(t => {
+    const box = el("details", undefined, "cell"), head = el("summary"), words = el("span", undefined, "words");
+    words.append(el("strong", t.name + " " + t.version.replace(/^v/, "").replace(new RegExp("^" + t.name + " ", "i"), "")), el("small", "Released " + shortDay(t.date)));
+    head.append(words, el("span", "Free", "price"));
+    const go = link("Release notes on GitHub", t.url);
+    go.className = "go";
+    box.append(head, go);
+    return box;
+  }));
+  $("web").replaceChildren(...news.map(n => {
+    const row = el("a", undefined, "story");
+    row.href = /^https:\/\//.test(n.link) ? n.link : "#news";
+    row.rel = "noopener";
+    row.append(el("strong", n.title), el("small", n.source + ", " + shortDay(n.date)));
+    return row;
+  }));
+}).catch(failed("tools"));

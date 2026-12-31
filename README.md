@@ -17,6 +17,8 @@ This repository is public. Do not put member data, tokens or moderator-only note
 
 `scripts/tweaks.py` reads Havoc, Chariz, BigBoss and SparkDev for what each tweak needs, and the [iOS Repo Updates](https://www.ios-repo-updates.com) feed for release dates.
 
+Prices, dates and descriptions come from Havoc and Chariz. Tool versions come from GitHub releases and headlines from a news search limited to well-known outlets.
+
 ## Device data
 
 `data.json` comes from [AppleDB](https://appledb.dev) (MIT) and refreshes every six hours.

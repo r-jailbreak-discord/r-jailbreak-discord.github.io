@@ -13,7 +13,7 @@ jobs:
       - run: python3 scripts/tweaks.py
         continue-on-error: true
       - run: |
-          git add data.json tweaks.json latest.json
+          git add data.json tweaks.json latest.json details.json feeds.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

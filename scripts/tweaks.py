@@ -3,6 +3,8 @@
 import bz2, email.utils, json, pathlib, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 
+import details
+
 # Only well known repos. Order matters: the first repo that has a package names it.
 REPOS = [("Havoc", "https://havoc.app", "/Packages.bz2"),
          ("Chariz", "https://repo.chariz.com", "/Packages.bz2"),
@@ -39,6 +41,8 @@ def catalog():
             if page:
                 tweak["url"] = f"https://{page[1]}/package/{page[2]}" if page[1] else page.group(0)
                 tweak["about"] = f.get("Description", "").strip()[:110]
+            if "cydia::commercial" in f.get("Tag", ""):
+                tweak["paid"] = True
             old = tweak["kinds"].get(kind)
             if old and order(old["v"]) >= order(f.get("Version", "")):
                 continue
@@ -86,7 +90,10 @@ def main():
     known = {t["id"] for t in json.loads(path.read_text())} if path.exists() else set()
     found = catalog()
     latest(known, found)
-    rows = [dict(id=i, **{k: v for k, v in t.items() if k != "about"}) for i, t in found.items()]
+    listed = json.loads(pathlib.Path("content/releases.json").read_text()) + json.loads(pathlib.Path("latest.json").read_text())
+    details.details(listed, found)
+    details.feeds()
+    rows = [dict(id=i, **{k: v for k, v in t.items() if k not in ("about", "paid")}) for i, t in found.items()]
     path.write_text(json.dumps(sorted(rows, key=lambda t: t["name"].lower()), separators=(",", ":"), ensure_ascii=False))
     print(len(rows), "tweaks")
 
