@@ -13,7 +13,7 @@
 <header>
   <p class="brand">r/jailbreak Discord</p>
   <nav aria-label="Sections">
-    <a href="#check">Check</a><a href="#compare">Compare</a><a href="#news">News</a><a href="#fixes">Fixes</a>
+    <a href="#check">Check</a><a href="#compare">Compare</a><a href="#news">News</a><a href="#latest">Latest</a>
   </nav>
 </header>
 <main>
@@ -25,6 +25,11 @@
     </div>
     <p class="hint">Both are in Settings, General, About.</p>
     <div id="result" aria-live="polite"></div>
+    <div id="tweak" hidden>
+      <h2 class="ask">Can you get a tweak?</h2>
+      <input type="search" id="tweak-name" class="search" placeholder="Tweak name, like SnowBoard" aria-label="Tweak name">
+      <div id="tweak-answer" aria-live="polite"></div>
+    </div>
   </section>
   <section id="compare" class="page">
     <h1>Which one to get?</h1>
@@ -39,10 +44,11 @@
     <div id="news-list"></div>
     <div id="warning"></div>
   </section>
-  <section id="fixes" class="page">
-    <h1>Fixes</h1>
-    <input type="search" class="search" data-list="issue-list" placeholder="Search" aria-label="Search fixes">
-    <div id="issue-list" class="group"></div>
+  <section id="latest" class="page">
+    <h1>Latest tweaks</h1>
+    <input type="search" class="search" data-list="latest-list" placeholder="Search" aria-label="Search latest tweaks">
+    <div id="latest-list" class="group"></div>
+    <p class="hint">New and updated on Havoc, Chariz, BigBoss and SparkDev.</p>
   </section>
 </main>
 <footer>

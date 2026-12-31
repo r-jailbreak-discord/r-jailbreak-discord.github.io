@@ -165,6 +165,8 @@ async function checker() {
   function fill() {
     version.value = "";
     $("result").replaceChildren();
+    selected = null;
+    tweakAnswer();
     const d = chosen();
     version.disabled = !d;
     version.querySelectorAll("optgroup").forEach(g => g.remove());
@@ -179,6 +181,8 @@ async function checker() {
   function show() {
     const d = chosen(), row = d && d.versions.find(r => r.v === version.value);
     $("result").replaceChildren(...(row ? advise(data, d, row) : []));
+    selected = row ? {device: d, row} : null;
+    tweakAnswer();
     if (row) history.replaceState(null, "", "?device=" + encodeURIComponent(d.id) + "&version=" + encodeURIComponent(row.v) + "#check");
   }
   device.onchange = fill;
@@ -194,7 +198,49 @@ async function content(name, target, empty, draw) {
   return items;
 }
 
-document.querySelectorAll(".search").forEach(box => box.oninput = () => {
+// "Can I get this tweak on my device?" answered from what the repos say each tweak needs.
+let selected = null, catalog;
+function tweakFit(tweak, row) {
+  const notes = [];
+  const want = compare(row.v, "15.0") >= 0 ? ["rootless", "roothide", "rootful"] : ["rootful", "rootless"];
+  const fits = k => (!k.min || compare(row.v, k.min) >= 0) && (!k.below || compare(row.v, k.below) < 0) && (!k.max || compare(row.v, k.max) <= 0);
+  const kind = want.find(name => tweak.kinds[name] && fits(tweak.kinds[name]));
+  if (!kind) return card("No", [tweak.name + " doesn't list support for iOS " + row.v + "."], "verdict bad");
+  const k = tweak.kinds[kind];
+  notes.push("Get " + tweak.name + " " + k.v + " from " + tweak.repo + ".");
+  if (compare(row.v, "15.0") >= 0 && kind === "rootful") notes.push("It's only built for rootful jailbreaks, so it won't install on a rootless one.");
+  else notes.push("Use the " + kind + " version.");
+  if (!k.min && !k.below && !k.max) notes.push("The developer lists no iOS range, so check its page first.");
+  const sure = k.min && !(compare(row.v, "15.0") >= 0 && kind === "rootful");
+  return card(sure ? "Yes" : "Maybe", notes, "verdict " + (sure ? "good" : "warn"));
+}
+
+async function tweakAnswer() {
+  $("tweak").hidden = !selected;
+  const words = $("tweak-name").value.trim().toLowerCase();
+  if (!selected || words.length < 3) return $("tweak-answer").replaceChildren();
+  catalog = catalog || fetch("tweaks.json").then(r => r.ok ? r.json() : Promise.reject());
+  let list;
+  try { list = await catalog; } catch { catalog = null; return $("tweak-answer").replaceChildren(el("p", "Couldn't load the tweak list. Try again.", "card")); }
+  if (!selected || words !== $("tweak-name").value.trim().toLowerCase()) return;
+  const hits = list.filter(t => t.name.toLowerCase().includes(words))
+    .sort((a, b) => (b.name.toLowerCase() === words) - (a.name.toLowerCase() === words));
+  const {device, row} = selected;
+  let answer;
+  if (!hits.length) answer = [card("Not found", ["Nothing by that name on Havoc, Chariz, BigBoss or SparkDev."])];
+  else if (!row.j.length) answer = [card("No", [
+    hits[0].name + " needs a jailbreak, and there isn't one for " + device.name + " on iOS " + row.v + ".",
+    exploits.some(e => inRange(e, row.v)) ? "Don't use unofficial Terminus apps that claim to do the same." : "Stay on your iOS version if you want it later."], "verdict bad")];
+  else answer = [tweakFit(hits[0], row)];
+  const copy = el("button", "Copy answer");
+  copy.type = "button";
+  copy.onclick = () => navigator.clipboard.writeText([...answer[0].querySelectorAll("h2, p")].map(n => n.textContent).join(" ") + " " + location.href).then(() => copy.textContent = "Copied");
+  if (hits.length) answer[0].append(copy);
+  $("tweak-answer").replaceChildren(...answer);
+}
+$("tweak-name").oninput = tweakAnswer;
+
+document.querySelectorAll(".search[data-list]").forEach(box => box.oninput = () => {
   const words = box.value.toLowerCase();
   [...$(box.dataset.list).children].forEach(c => c.hidden = !c.textContent.toLowerCase().includes(words));
 });
@@ -211,4 +257,8 @@ route();
 const failed = target => () => $(target).replaceChildren(card("Couldn't load this", ["Reload the page to try again."]));
 checker().catch(failed("result"));
 content("news", "news-list", "No news yet.", n => card(n.title, [el("p", n.status + ", " + n.date, "note"), n.detail, link("Source", n.link)])).catch(failed("news-list"));
-content("issues", "issue-list", "No fixes yet.", i => fold(i.title, [i.answer])).catch(failed("issue-list"));
+fetch("latest.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject()).then(items =>
+  $("latest-list").replaceChildren(...items.map(t => {
+    const when = new Date(t.date).toLocaleDateString(undefined, {month: "short", day: "numeric"});
+    return fold((t.new ? "New: " : "") + t.name, [t.about, el("p", "Version " + t.version + ", " + t.section + " on " + t.repo + ", " + when, "note")]);
+  }))).catch(failed("latest-list"));

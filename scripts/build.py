@@ -2,6 +2,12 @@
 """Turn AppleDB's open data into data.json for the checker. Run daily by GitHub."""
 import json, pathlib, sys, urllib.request
 
+def first(released):
+    """Some devices list several release dates, one per storage or colour."""
+    if isinstance(released, list):
+        released = min(released, default="")
+    return str(released or "")
+
 def load(name, folder):
     if folder:
         return json.load(open(pathlib.Path(folder) / f"{name}.json"))
@@ -16,7 +22,7 @@ def main(folder=None):
     for d in devices:
         for ident in d.get("identifier") or []:
             if ident.startswith(kinds) and ident not in wanted:
-                wanted[ident] = {"id": ident, "name": d["name"], "chip": d.get("soc") or "", "released": str(d.get("released") or "")}
+                wanted[ident] = {"id": ident, "name": d["name"], "chip": d.get("soc") or "", "released": first(d.get("released"))}
     names, support = [], {}
     for jb in sorted(jailbreaks, key=lambda j: j["name"].lower()):
         info = jb.get("info") or {}
@@ -53,7 +59,7 @@ def main(folder=None):
         if rows:
             rows.sort(key=lambda r: (r["d"], r["v"]), reverse=True)
             out.append(dict(device, versions=[{k: r[k] for k in ("v", "s", "j")} for r in rows]))
-    out.sort(key=lambda d: (d["released"], d["id"]), reverse=True)
+    out.sort(key=lambda d: (d["released"], [int(n) for n in d["id"].lstrip("iPhoneadTV").split(",") if n.isdigit()]), reverse=True)
     if len(out) < 100 or len(names) < 50:
         sys.exit("The source data looks incomplete; keeping the old file.")
     pathlib.Path("data.json").write_text(json.dumps({"jailbreaks": names, "devices": out}, separators=(",", ":")))

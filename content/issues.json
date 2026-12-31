@@ -1,6 +1,0 @@
-[
-  {"title": "Jailbreak gone after a restart", "answer": "Normal for semi-untethered jailbreaks. Open the app and jailbreak again. Semi-tethered ones need a computer."},
-  {"title": "Tweak installed but not working", "answer": "Check it supports your iOS version and your kind of jailbreak, rootless or rootful. Then respring or do a userspace reboot."},
-  {"title": "Boot loop or safe mode", "answer": "Restart without jailbreaking. Remove the last tweak you added. Ask before restoring, since that usually installs the newest iOS."},
-  {"title": "Thinking about Restore or Erase All Content", "answer": "Ask first. A restore updates you, possibly to a version with no jailbreak. Use the jailbreak app's remove option instead."}
-]
