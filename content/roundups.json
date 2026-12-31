@@ -562,5 +562,186 @@
   "depiction": "https://havoc.app/package/gemini/depiction.json",
   "id": "com.galacticdev.gemini",
   "price": "$1.99"
+ },
+ {
+  "list": 19,
+  "date": "2022-04-03",
+  "name": "CocoatopToggle",
+  "url": "https://anubistweaks.github.io/description.html?id=me.anubistweaks.cocoatoptoggle",
+  "about": "Adds a Control Center toggle for CocoaTop.",
+  "price": "Free"
+ },
+ {
+  "list": 17,
+  "date": "2022-01-17",
+  "name": "Analog",
+  "url": "https://github.com/ginsudev/website/tree/main/public/repo/debs",
+  "about": "Adds an analog clock to the Lock Screen.",
+  "price": "Free"
+ },
+ {
+  "list": 17,
+  "date": "2022-01-16",
+  "name": "NoSettingsBadge",
+  "url": "https://wrp1002.github.io/depictions/NoSettingsBadge/index.html",
+  "about": "Hides notification badges on the Settings icon and inside Settings.",
+  "price": "Free"
+ },
+ {
+  "list": 16,
+  "date": "2022-01-09",
+  "name": "GrowingBadges",
+  "url": "https://cosmiccode.cc/repo/",
+  "about": "Scales app notification badges according to the notification count.",
+  "price": "Free"
+ },
+ {
+  "list": 16,
+  "date": "2022-01-08",
+  "name": "FixIndicatorDots14",
+  "url": "https://github.com/temp1122-sys/FixIndicatorDots14",
+  "about": "Corrects the placement of camera and microphone indicator dots on iOS 14.",
+  "price": "Free",
+  "photos": [
+   "https://raw.githubusercontent.com/temp1122-sys/FixIndicatorDots14/main/example.png"
+  ]
+ },
+ {
+  "list": 16,
+  "date": "2022-01-06",
+  "name": "Recents",
+  "url": "https://github.com/ginsudev/Recents",
+  "about": "Displays recently opened apps on the Home Screen.",
+  "price": "Free"
+ },
+ {
+  "list": 15,
+  "date": "2021-12-04",
+  "name": "DualClock 2",
+  "url": "https://github.com/ginsudev/website/tree/main/public/repo/debs",
+  "about": "Displays two time zones on the Lock Screen.",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-18",
+  "name": "DockLS",
+  "url": "https://github.com/ginsudev/website/tree/main/public/repo/debs",
+  "about": "Places the app dock on the Lock Screen.",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-16",
+  "name": "RouteConfigurator",
+  "url": "https://github.com/ginsudev/RouteConfigurator",
+  "about": "Sets preferred audio output routes for individual apps.",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-16",
+  "name": "WeatherLS",
+  "url": "https://github.com/ginsudev/WeatherLS",
+  "about": "Displays weather information on the Lock Screen.",
+  "price": "Free"
+ },
+ {
+  "list": 13,
+  "date": "2021-10-13",
+  "name": "RamUnderTime",
+  "url": "https://github.com/ginsudev/RAMUnderTime",
+  "about": "Shows available RAM beneath the status bar clock.",
+  "price": "Free"
+ },
+ {
+  "list": 12,
+  "date": "2021-10-02",
+  "name": "DockSearch",
+  "url": "https://github.com/ginsudev/DockSearch",
+  "about": "Adds a browser search bar to the iOS dock.",
+  "price": "Free",
+  "photos": [
+   "https://raw.githubusercontent.com/ginsudev/DockSearch/main/Screenshots/home.png",
+   "https://raw.githubusercontent.com/ginsudev/DockSearch/main/Screenshots/search.png"
+  ]
+ },
+ {
+  "list": 12,
+  "date": "2021-09-24",
+  "name": "Notey",
+  "url": "https://spartacusdev.github.io/",
+  "about": "Provides quick access to notes from anywhere in iOS.",
+  "price": "Free"
+ },
+ {
+  "list": 11,
+  "date": "2021-09-18",
+  "name": "Ve",
+  "url": "https://github.com/kissalexandra/Ve",
+  "about": "Keeps a history of previously received notifications.",
+  "price": "Free",
+  "photos": [
+   "https://raw.githubusercontent.com/kissalexandra/Ve/main/Preview.png"
+  ]
+ },
+ {
+  "list": 10,
+  "date": "2021-08-07",
+  "name": "Vide",
+  "url": "https://github.com/xyaman/vide",
+  "about": "Customizes the Lock Screen and Control Center media players.",
+  "price": "Free"
+ },
+ {
+  "list": 10,
+  "date": "2021-08-05",
+  "name": "NoInterruptWhenPlayingMusic",
+  "url": "https://github.com/ginsudev/website/tree/main/public/repo/debs",
+  "about": "Prevents notifications from lowering music playback volume.",
+  "price": "Free"
+ },
+ {
+  "list": 10,
+  "date": "2021-08-03",
+  "name": "Electrode",
+  "url": "https://github.com/biD3V/Electrode",
+  "about": "Displays toast notifications for charging and low battery alerts.",
+  "price": "Free"
+ },
+ {
+  "list": 9,
+  "date": "2021-07-31",
+  "name": "Dodo",
+  "url": "https://github.com/ginsudev/Dodo",
+  "about": "Redesigns the Lock Screen with a customizable interface.",
+  "price": "Free"
+ },
+ {
+  "list": 8,
+  "date": "2021-07-16",
+  "name": "Visualyzer",
+  "url": "https://github.com/xyaman/visualyzer",
+  "about": "Displays an audio visualizer in the status bar.",
+  "price": "Free",
+  "photos": [
+   "https://repo.xyaman.xyz/depictions/visualyzer/assets/ss1.png"
+  ]
+ },
+ {
+  "list": 8,
+  "date": "2021-07-10",
+  "name": "ShutupShortcuts",
+  "url": "https://wrp1002.github.io/depictions/ShutupShortcuts/index.html",
+  "about": "Suppresses notifications generated by Shortcuts automations.",
+  "price": "Free"
+ },
+ {
+  "list": 6,
+  "date": "2021-06-29",
+  "name": "AppPatcher",
+  "url": "https://github.com/IJustNeedOffsets/iOS-AppPatcher/releases",
+  "about": "Patches and merges IPA files for jailbroken and non-jailbroken devices.",
+  "price": "Free"
  }
 ]
