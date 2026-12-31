@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-30",
+    "status": "Released, not a jailbreak",
+    "title": "Terminus: kernel exploit for iOS 27.0 to 27.2.1",
+    "detail": "Uses the Neural Engine to read and write the kernel on listed devices and builds. Fixed in iOS 27.3 beta 1. iOS 18 and 26 are not affected. If you are on an affected version and want a jailbreak later, do not update.",
+    "link": "https://github.com/Revealer-team/Terminus"
+  },
+  {
+    "date": "2026-12-30",
+    "status": "Demo only",
+    "title": "Kernel exploit shown on late iOS 18 and 26",
+    "detail": "A demo aimed at A12 and A13 devices. Nothing has been released.",
+    "link": "https://onejailbreak.com/blog/kernel-exploit-demo-shows-jailbreak-on-late-ios-18-x-and-26-x/"
+  }
+]
