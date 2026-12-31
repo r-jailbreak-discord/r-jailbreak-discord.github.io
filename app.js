@@ -82,6 +82,7 @@ function advise(data, device, row) {
   out.push(card("Versions Apple is signing for this device", [
     signed.length ? signed.join(", ") : "None listed.",
     el("p", "Only signed versions can normally be installed.", "dim")]));
+  out.splice(1, 0, card("The usual advice", ["Stay on the lowest iOS you can. When a new exploit comes out, don't update, even if there is no jailbreak yet."]));
   return out;
 }
 
