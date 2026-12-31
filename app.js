@@ -104,6 +104,38 @@ function facts(device) {
   return {jb, now, exploit, chip: chip(device), score: (now ? 100 : 0) + (jb ? 10 : 0) + chip(device).rank + (exploit ? 0.5 : 0)};
 }
 
+// The server's "latest jailbreakable iOS" chart, built from the data so it never goes stale.
+function jailbreakChart(devices) {
+  const rows = {"iPhone and iPod": new Map(), "iPad": new Map()};
+  let highest = "0";
+  devices.forEach(d => {
+    const kind = d.id.startsWith("iPad") ? "iPad" : /^iP(hone|od)/.test(d.id) ? "iPhone and iPod" : null;
+    const best = d.versions.filter(r => r.j.length && !/beta|RC/i.test(r.v)).sort((a, b) => compare(b.v, a.v))[0];
+    if (!kind || !best || compare(best.v, "12.0") < 0) return;
+    if (compare(best.v, highest) > 0) highest = best.v;
+    // One name per model: drop the radio and size variants.
+    const name = d.name.replace(/ Wi-Fi.*| \((GSM|CDMA|Global|US|China mainland)\)/g, "").replace(/^iPhone /, "");
+    const row = rows[kind].get(best.v) || {names: new Set(), chips: new Set()};
+    row.names.add(name);
+    row.chips.add(d.chip.replace(" Pro", ""));
+    rows[kind].set(best.v, row);
+  });
+  const box = el("div");
+  box.append(el("h2", "Newest iOS you can jailbreak", "ask"),
+    el("p", "Nothing public jailbreaks a version above " + highest + ". A newer device missing here can't be jailbroken yet. Devices older than these all can, on their newest version.", "hint"));
+  const group = el("div", undefined, "group");
+  Object.entries(rows).forEach(([kind, map]) => {
+    const parts = [...map].sort((a, b) => compare(b[0], a[0])).map(([version, row]) => {
+      const line = el("div", undefined, "model");
+      line.append(el("strong", version), el("span", [...row.names].join(", ")), el("small", [...row.chips].join(", ")));
+      return line;
+    });
+    group.append(fold(kind, parts));
+  });
+  box.append(group);
+  return box;
+}
+
 // Device lists grouped by kind, newest first.
 function addDevices(select, devices) {
   [["iPhone", "iPhone"], ["iPad", "iPad"], ["iPod", "iPod touch"], ["AppleTV", "Apple TV"]].forEach(([prefix, label]) => {
@@ -161,6 +193,7 @@ async function checker() {
   compareDevices(data);
   const device = $("device"), version = $("version");
   addDevices(device, data.devices);
+  $("chart").replaceChildren(jailbreakChart(data.devices));
   function chosen() { return data.devices[device.value]; }
   function fill() {
     version.value = "";

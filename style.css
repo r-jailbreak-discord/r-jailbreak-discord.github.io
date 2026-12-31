@@ -61,3 +61,7 @@ a.go{display:block;margin:0 0 16px;padding:11px;border-radius:10px;background:va
 .story+.story{border-top:.5px solid var(--line)}
 .story strong{display:block;font-weight:500}
 .ask{margin:24px 4px 10px;font-size:1.25rem}
+.model{display:grid;grid-template-columns:5.2rem 1fr;gap:0 12px;padding:10px 0;font-size:.9rem}
+.model+.model{border-top:.5px solid var(--line)}
+.model strong{grid-row:span 2;font-size:1rem}
+.model small{color:var(--dim)}
