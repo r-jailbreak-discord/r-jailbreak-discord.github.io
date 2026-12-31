@@ -88,5 +88,50 @@
   "name": "Deck",
   "about": "App switcher redesign with Control Center built in",
   "url": "https://chariz.com/buy/deck"
+ },
+ {
+  "name": "iMessageWrapped",
+  "about": "A year-in-review style recap of your Messages: top contacts, emojis and busiest months",
+  "url": "https://havoc.app/package/imessagewrapped"
+ },
+ {
+  "name": "Scrubble",
+  "about": "Scrobble your music to Last.fm in the background",
+  "url": "https://chariz.com/buy/scrubble"
+ },
+ {
+  "name": "SiriPlus",
+  "about": "Replace Siri with an AI assistant",
+  "url": "https://havoc.app/package/siriplus"
+ },
+ {
+  "name": "DynamicSeth",
+  "about": "Customizable Dynamic Island style notch with Live Activities and gestures",
+  "url": "https://havoc.app/package/dynamicseth"
+ },
+ {
+  "name": "CarBridge",
+  "about": "Open your apps on CarPlay (not DRM video streaming apps)",
+  "url": "https://havoc.app/package/carbridge"
+ },
+ {
+  "name": "iPresence",
+  "about": "Show what you're playing in Apple Music on Discord",
+  "url": "https://havoc.app/package/ipresence"
+ },
+ {
+  "name": "AppBadgeClear",
+  "about": "Clear an app's badge from its Home Screen menu",
+  "url": "https://havoc.app/package/appbadgeclear"
+ },
+ {
+  "name": "Lunar Reborn",
+  "about": "Customizable Lock Screen with widgets, wallpaper colors and AOD support",
+  "url": "https://havoc.app/package/lunarreborn"
+ },
+ {
+  "name": "AppAegis",
+  "about": "Lock apps with Face ID, Touch ID or your passcode",
+  "url": "https://havoc.app/package/appaegis"
  }
 ]

@@ -84,6 +84,10 @@ def chariz(url, ident):
     info = json.loads(get(f"https://chariz.com/api/sileo/package/{ident}/info", b"{}"))
     if info.get("price"):
         out["price"] = info["price"]
+    slug = re.escape(url.rsplit("/", 1)[-1])
+    shots = re.findall(rf'<img[^>]+src="(https://cdn\.chariz\.cloud/asset/{slug}/[^"]+)"', get(url))
+    if shots:
+        out["photos"] = list(dict.fromkeys(shots))[:4]
     # The version history lists every version with its date.
     dates = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)', get(url + "/changelog"))
     if dates:
