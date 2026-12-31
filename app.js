@@ -42,6 +42,13 @@ function toolList(data, row) {
 let exploits = [];
 const inRange = (e, v) => compare(v, e.from) >= 0 && compare(v, e.to) <= 0 && !/^27\.3/.test(v);
 
+let warning;
+function warningCard() {
+  const list = el("ul");
+  warning.names.forEach(n => list.append(el("li", n)));
+  return card(warning.title, [warning.text, list, el("p", "List checked " + warning.checked + ". No links on purpose.", "dim")], "verdict bad");
+}
+
 function advise(data, device, row) {
   const newer = device.versions.filter(r => compare(r.v, row.v) > 0 && !/beta|RC/i.test(r.v));
   const signedWithJb = device.versions.filter(r => r.s && r.j.length && !/beta|RC/i.test(r.v))
@@ -83,6 +90,7 @@ function advise(data, device, row) {
     signed.length ? signed.join(", ") : "None listed.",
     el("p", "Only signed versions can normally be installed.", "dim")]));
   out.splice(1, 0, card("The usual advice", ["Stay on the lowest iOS you can. When a new exploit comes out, don't update, even if there is no jailbreak yet."]));
+  if (exploits.some(e => inRange(e, row.v))) out.splice(2, 0, warningCard());
   return out;
 }
 
@@ -142,6 +150,8 @@ function compareDevices(data) {
 async function checker() {
   const data = await (await fetch("data.json")).json();
   exploits = await (await fetch("content/exploits.json", {cache: "no-cache"})).json();
+  warning = await (await fetch("content/warnings.json", {cache: "no-cache"})).json();
+  $("warning").replaceChildren(warningCard());
   compareDevices(data);
   const device = $("device"), version = $("version");
   data.devices.forEach((d, i) => device.add(new Option(d.name + " (" + d.id + ")", i)));
